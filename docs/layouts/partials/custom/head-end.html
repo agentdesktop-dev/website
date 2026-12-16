@@ -1,0 +1,19 @@
+{{- /*
+  The module bootstrap MUST be the first call here. docs-theme-extras ships its
+  head-end content (brand CSS, fonts, sidebar JS, TOC scroll-spy, Copy as
+  Markdown) inside themeExtras/head-end.html, and this project file would
+  otherwise shadow it.
+*/ -}}
+{{ partial "themeExtras/head-end.html" . }}
+
+{{- /*
+  agentdesktop brand layer. It is linked AFTER the module's brand-oss.css so its
+  font and accent color win. A rule placed in assets/css/custom.css would lose,
+  because custom.css is bundled into Hextra's stylesheet, which loads first.
+*/ -}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+{{- with resources.Get "css/agentdesktop.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}

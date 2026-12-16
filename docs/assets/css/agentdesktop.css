@@ -1,0 +1,87 @@
+/* agentdesktop brand layer, loaded after docs-theme-extras' brand-oss.css.
+   Keeps the agentdesktop look from the marketing site: IBM Plex Sans and the
+   purple accent (#8a3ffc, about hsl(264, 97%, 62%)). */
+
+/* ── Brand colors ────────────────────────────────────────────────────── */
+:root {
+  --primary-hue: 264deg;
+  --primary-saturation: 97%;
+  --primary-lightness: 55%;
+  --theme-primary:       #8a3ffc;
+  --theme-primary-hover: #6e29e0;
+  --theme-primary-tint:  rgba(138, 63, 252, 0.1);
+  /* Link text needs 4.5:1 on light surfaces; #6e29e0 clears it on white. */
+  --theme-link:          #6e29e0;
+  --theme-link-hover:    #5a1fbd;
+}
+.dark {
+  --primary-lightness: 70%;
+  --theme-primary:       #a970ff;
+  --theme-primary-tint:  rgba(169, 112, 255, 0.12);
+  --theme-link:          #b98aff;
+  --theme-link-hover:    #d2b5ff;
+}
+
+/* ── Sidebar active item ─────────────────────────────────────────────── */
+/* docs-theme-extras v0.9.0 hard-codes the active sidebar link to Tailwind blue
+   (light) and indigo (dark) instead of reading --theme-primary, so the brand
+   override above does not reach it. Same selectors, agentdesktop purple. */
+.sidebar-link.sidebar-active-item {
+  color: #5a1fbd;
+  background: #f1e8ff;
+}
+.dark .sidebar-link.sidebar-active-item {
+  color: #d2b5ff;
+  background: rgba(169, 112, 255, 0.14);
+}
+
+/* ── Typography ──────────────────────────────────────────────────────── */
+body,
+.content h1, .content h2, .content h3, .content h4, .content h5, .content h6,
+.nav-container {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* ── Figures: docs-screenshot and production-architecture shortcodes ── */
+.docs-screenshot,
+.architecture-figure {
+  width: 100%;
+  margin: 1.75rem 0 2.25rem;
+}
+.docs-screenshot-viewport,
+.architecture-figure-viewport {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 5px;
+  overscroll-behavior-inline: contain;
+}
+.docs-screenshot img,
+.architecture-figure img {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+  margin: 0;
+}
+.architecture-figure-viewport { background: #fff; }
+.docs-screenshot figcaption,
+.architecture-figure figcaption {
+  max-width: 760px;
+  margin: 0.75rem auto 0;
+  /* Side padding keeps the caption off the edges of narrow (compact) figures. */
+  padding: 0 0.75rem;
+  color: #6b7188;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.dark .docs-screenshot figcaption,
+.dark .architecture-figure figcaption { color: #a3a8bd; }
+.docs-screenshot-contained { max-width: 760px; }
+.docs-screenshot-contained img { min-width: 0; }
+.docs-screenshot-compact { max-width: 300px; }
+
+@media (max-width: 768px) {
+  .docs-screenshot figcaption,
+  .architecture-figure figcaption { text-align: left; }
+}

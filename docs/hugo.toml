@@ -1,32 +1,39 @@
+# The docs are a static sub-site served under /docs of agentdesktop.dev. The
+# Next.js marketing site owns everything else, and the blog is a separate Hugo
+# site under /blog. The /docs prefix comes only from baseURL, so content lives at
+# the content/ root (not content/docs/) and the prefix is not doubled.
 baseURL = "https://agentdesktop.dev/docs/"
 locale = "en-US"
-title = "agentdesktop docs | Manage AI developer tools"
+title = "agentdesktop docs"
 enableRobotsTXT = true
+enableInlineShortcodes = true
 disableKinds = ["taxonomy", "term"]
 
-[params]
-description = "Deploy and manage agentdesktop across Linux, macOS, and Windows. Configure AI developer tools, MCP servers, skills, MDM enrollment, and inference gateways."
-github = "https://github.com/agentdesktop-dev/agentdesktop"
-marketingURL = "/"
-blogURL = "/blog/"
+# canonifyURLs must stay off with a subpath baseURL. It would rewrite
+# root-relative links and relURL-built asset paths against baseURL and double the
+# /docs prefix. The theme uses relURL, which already honors the subpath.
+canonifyURLs = false
 
-[sitemap]
-changeFreq = "monthly"
-priority = 0.7
-filename = "sitemap.xml"
+# Page dates come from front matter only, not git.
+[frontmatter]
+lastmod = ["lastmod", "date", "publishDate"]
 
-[markup.goldmark.renderer]
-unsafe = true
+# The `markdown` and `llms` output formats are defined by Hextra (imported
+# transitively through docs-theme-extras). `markdown` emits a raw <page>.md
+# beside each HTML page, and `llms` emits /docs/llms.txt.
+[outputs]
+home = ["HTML", "llms"]
+page = ["HTML", "markdown"]
+section = ["HTML", "markdown", "llms"]
 
-[markup.highlight]
-noClasses = false
-lineNos = false
+[module]
+# docs-theme-extras declares the hextra import itself, so hextra is a transitive
+# dependency and is not listed here.
+[[module.imports]]
+path = "github.com/solo-io/docs-theme-extras"
 
-[markup.tableOfContents]
-startLevel = 2
-endLevel = 3
-ordered = false
-
+# Declaring a mount for a component replaces Hugo's default mount for it, so
+# assets and static are listed explicitly next to the extra mounts.
 [[module.mounts]]
 source = "assets"
 target = "assets"
@@ -35,6 +42,114 @@ target = "assets"
 source = "static"
 target = "static"
 
+# The navbar logo and favicon are referenced by path, so the logos in
+# assets/imgs (shared with the blog) are also published under /docs/imgs/.
+[[module.mounts]]
+source = "assets/imgs"
+target = "static/imgs"
+
 [[module.mounts]]
 source = "../public/downloads"
 target = "static/downloads"
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.highlight]
+noClasses = false
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+ordered = false
+
+[sitemap]
+changeFreq = "monthly"
+priority = 0.7
+filename = "sitemap.xml"
+
+[params]
+description = "Deploy and manage agentdesktop across Linux, macOS, and Windows. Configure AI developer tools, MCP servers, skills, MDM enrollment, and inference gateways."
+displayUpdatedDate = false
+# Default social card (og:image / twitter:image). The marketing site generates it.
+images = ["https://agentdesktop.dev/opengraph-image"]
+
+[params.themeExtras]
+# Loads the extras OSS brand layer. agentdesktop's own font and accent color
+# are layered on top by assets/css/agentdesktop.css (see
+# layouts/partials/custom/head-end.html).
+brand = "oss"
+# Canonical production host (scheme + hostname, no trailing slash, no path).
+prodHost = "https://agentdesktop.dev"
+# Product mark drawn as a faint watermark in the home page's landing-hero.
+productMark = "imgs/mark-color.svg"
+
+[params.theme]
+default = "system"
+displayToggle = true
+
+[params.navbar]
+displayTitle = false
+displayLogo = true
+width = "wide"
+
+[params.navbar.logo]
+path = "imgs/logo-color.svg"
+dark = "imgs/logo-light.svg"
+width = 152
+height = 40
+
+[params.page]
+width = "wide"
+
+# The docs home is the real entry point, so show the left nav on it.
+[params.sidebar]
+showOnLanding = true
+
+[params.footer]
+displayCopyright = false
+displayPoweredBy = false
+
+[params.editURL]
+enable = true
+base = "https://github.com/agentdesktop-dev/website/edit/main/docs/content"
+
+[params.search]
+enable = true
+type = "flexsearch"
+
+[params.search.flexsearch]
+index = "content"
+
+[params.llms]
+docsIntro = "agentdesktop is an open-source visibility and management layer for AI developer tools across a desktop fleet."
+
+# The marketing site and the blog live at the site root on the same origin, not
+# under the /docs baseURL. Hugo would prefix a root-relative `url` with /docs, so
+# these entries set `localHref`, which layouts/_partials/navbar-link.html emits
+# verbatim. Clicking then stays on the current host (localhost, a preview, or
+# production).
+[[menu.main]]
+name = "Website"
+weight = 1
+[menu.main.params]
+localHref = "/"
+
+[[menu.main]]
+name = "Blog"
+weight = 2
+[menu.main.params]
+localHref = "/blog/"
+
+[[menu.main]]
+name = "Search"
+weight = 3
+[menu.main.params]
+type = "search"
+
+[[menu.main]]
+name = "GitHub"
+url = "https://github.com/agentdesktop-dev/agentdesktop"
+weight = 4
+[menu.main.params]
+icon = "github"

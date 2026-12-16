@@ -33,7 +33,7 @@ Agentdesktop supports standalone use on one workstation and controller-managed f
 
 ## Local development
 
-Install Node.js, npm, and [Hugo Extended](https://gohugo.io/installation/), then install the locked dependencies:
+Install Node.js, npm, [Hugo Extended](https://gohugo.io/installation/), and [Go](https://go.dev/doc/install), then install the locked dependencies. The documentation site imports its theme, [docs-theme-extras](https://github.com/solo-io/docs-theme-extras) on top of [Hextra](https://imfing.github.io/hextra/), as a Hugo module, and Hugo needs Go to download it.
 
 ```bash
 npm ci
