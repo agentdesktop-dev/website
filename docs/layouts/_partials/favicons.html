@@ -1,0 +1,6 @@
+{{- /* agentdesktop override of Hextra's favicons.html. Hextra links .ico and
+       .png favicons that this site does not provide, so they would fall back to
+       Hextra's own stock icons. Link only the agentdesktop mark and the
+       marketing site's web manifest (served at the site root, not under /docs). */ -}}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" id="favicon-svg" />
+<link fetchpriority="low" href="/manifest.webmanifest" rel="manifest" />

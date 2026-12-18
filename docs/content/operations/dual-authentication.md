@@ -2,7 +2,6 @@
 title: Gateway and subscription authentication
 description: Configure separate gateway and provider credentials for VS Code Copilot Chat, Claude Code, Claude Desktop, OpenCode, and Codex, with deployment boundaries and validation requirements.
 weight: 5
-sidebar_toc: true
 ---
 
 <!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->

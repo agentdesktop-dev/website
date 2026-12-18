@@ -28,6 +28,14 @@ jobs:
           node-version: 24
           cache: npm
 
+      # The docs site imports its theme (docs-theme-extras, which brings in
+      # Hextra) as a Hugo module, and Hugo modules need Go to resolve.
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
       - name: Set up Hugo
         uses: peaceiris/actions-hugo@v3
         with:
