@@ -22,7 +22,7 @@ lastmod = ["lastmod", "date", "publishDate"]
 # transitively through docs-theme-extras). `markdown` emits a raw <page>.md
 # beside each HTML page, and `llms` emits /docs/llms.txt.
 [outputs]
-home = ["HTML", "llms"]
+home = ["HTML", "markdown", "llms"]
 page = ["HTML", "markdown"]
 section = ["HTML", "markdown", "llms"]
 
@@ -83,6 +83,11 @@ brand = "oss"
 prodHost = "https://agentdesktop.dev"
 # Product mark drawn as a faint watermark in the home page's landing-hero.
 productMark = "imgs/mark-color.svg"
+# The home page's <title>. Every other page's is "Page – agentdesktop docs".
+homeTitle = "agentdesktop docs | Manage AI developer tools"
+# Hide "Connect to Docs MCP" in the Copy as Markdown menu: the Solo docs MCP
+# service it opens does not index agentdesktop.
+docsMcp = false
 
 [params.theme]
 default = "system"
@@ -110,10 +115,6 @@ showOnLanding = true
 displayCopyright = false
 displayPoweredBy = false
 
-[params.editURL]
-enable = true
-base = "https://github.com/agentdesktop-dev/website/edit/main/docs/content"
-
 [params.search]
 enable = true
 type = "flexsearch"
@@ -126,8 +127,8 @@ docsIntro = "agentdesktop is an open-source visibility and management layer for 
 
 # The marketing site and the blog live at the site root on the same origin, not
 # under the /docs baseURL. Hugo would prefix a root-relative `url` with /docs, so
-# these entries set `localHref`, which layouts/_partials/navbar-link.html emits
-# verbatim. Clicking then stays on the current host (localhost, a preview, or
+# these entries set `localHref`, which the theme's navbar emits verbatim on the
+# desktop bar and in the mobile menu. Clicking then stays on the current host (localhost, a preview, or
 # production).
 [[menu.main]]
 name = "Website"

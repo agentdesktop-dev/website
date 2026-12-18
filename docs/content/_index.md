@@ -19,10 +19,12 @@ sidebar:
 
 {{< landing-hero title="Manage AI developer tools across your fleet." >}}
 
-{{< cards >}}
+{{< cards cols="2" >}}
   {{< card link="getting-started/standalone/" icon="desktop-computer" title="Run locally" subtitle="Standalone mode reads configuration from local YAML, with no controller or device identity." >}}
   {{< card link="getting-started/managed/" icon="server" title="Set up managed mode" subtitle="Controller-managed mode distributes configuration across a fleet and issues short-lived gateway credentials." >}}
 {{< /cards >}}
+
+Discover installed tools, inventory MCP servers and skills, reconcile managed configuration, and connect devices to an inference gateway.
 
 ## Project overview
 
